@@ -25,6 +25,20 @@
             </intent-filter>
         </activity>
 
+        <!-- External launch contract v1 (docs/launch-contract.md): G-Shop and other launchers. -->
+        <activity
+            android:name=".launch.LaunchActivity"
+            android:exported="true"
+            android:configChanges="orientation|screenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|smallestScreenSize|density|mcc|mnc|locale|layoutDirection|fontScale|touchscreen|colorMode|fontWeightAdjustment|grammaticalGender|assetsPaths"
+            android:screenOrientation="sensorLandscape">
+            <intent-filter>
+                <action android:name="dev.darkaxt.dualplay.action.LAUNCH_GAME" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+            </intent-filter>
+        </activity>
+
         <!-- Exported for app-owned test launches (am start with extras). -->
         <activity
             android:name=".GameActivity"

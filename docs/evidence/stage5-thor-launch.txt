@@ -1,0 +1,55 @@
+# DualPlay Stage 5 launch contract, Thor (bfa98654), 2026-12-05. Shell launches through the android-device gate.
+
+## b30
+12-05 11:07:02.606 I/DualPlay(10614): launch contract ROM ready Unbound (v2.1.1.1).gba bytes=33554432 ms=16034
+12-05 11:07:02.741 I/DualPlay(10614): lifecycle create n=1 task=3261 restored=false display=0 orientation=2 size=833x444dp
+12-05 11:07:02.822 I/DualPlay(10614): Loading /data/user/0/dev.darkaxt.dualplay/cache/extracted/4d1396b00f4087a876ee/Unbound (v2.1.1.1).gba with core mgba as 'Pokemon Unbound (v2.1.1.1)' options {}
+12-05 11:07:03.197 I/DualPlay(10614): dualdex host started origin=http://127.0.0.1:44107
+12-05 11:07:16.858 I/DualPlay(11078): launch contract v1 accepted caller=com.android.shell system=gba core=mgba scheme=content gameId=null
+12-05 11:07:17.556 W/DualPlay(11078): launch contract rejected code=unsupported_format caller=com.android.shell: The ROM has no file name.
+12-05 11:07:48.594 W/DualPlay(11262): launch contract rejected code=core_mismatch caller=com.android.shell: Core 'gambatte' does not run 'gba'; use 'mgba'.
+rom=/storage/75D7-DC5F/ROMs/gba/Pokemon Unbound (v2.1.1.1).7z
+
+## b31
+  mWakefulness=Dozing
+12-05 11:08:35.791 I/DualPlay(11767): launch contract v1 accepted caller=com.android.shell system=gba core=mgba scheme=content gameId=null
+12-05 11:08:36.488 W/DualPlay(11767): launch contract rejected code=unsupported_format caller=com.android.shell: The ROM has no file name.
+
+## b32
+  mWakefulness=Asleep
+12-05 11:12:26.678 I/DualPlay(12788): launch contract v1 accepted caller=com.android.shell system=gba core=mgba scheme=content gameId=gshop-test-2
+12-05 11:12:26.729 I/DualPlay(12788): launch contract ROM name provided=null segment=
+12-05 11:12:27.332 W/DualPlay(12788): launch contract rejected code=unsupported_format caller=com.android.shell: The ROM has no file name.
+
+## b33
+  mWakefulness=Asleep
+12-05 11:13:22.549 I/DualPlay(13145): launch contract v1 accepted caller=com.android.shell system=gba core=mgba scheme=content gameId=gshop-test-3
+12-05 11:13:22.608 I/DualPlay(13145): launch contract ROM name provided=Pokemon Unbound (v2.1.1.1).7z segment=1001250624
+12-05 11:13:39.092 I/DualPlay(13145): launch contract ROM ready Unbound (v2.1.1.1).gba bytes=33554432 ms=16500
+12-05 11:13:39.282 I/DualPlay(13145): Loading /data/user/0/dev.darkaxt.dualplay/cache/extracted/38721fada50e409943c2/Unbound (v2.1.1.1).gba with core mgba as 'Pokemon Unbound (v2.1.1.1)' options {}
+12-05 11:13:39.643 I/DualPlay(13145): dualdex host started origin=http://127.0.0.1:33251
+
+## b34
+  mWakefulness=Asleep
+12-05 11:16:21.631 I/DualPlay(14007): launch contract v1 accepted caller=com.android.shell system=gba core=mgba scheme=content gameId=gshop-test-3
+12-05 11:16:21.689 I/DualPlay(14007): launch contract ROM name provided=Pokemon Unbound (v2.1.1.1).7z segment=1001250624
+12-05 11:16:38.346 I/DualPlay(14007): launch contract ROM ready Unbound (v2.1.1.1).gba bytes=33554432 ms=16674
+12-05 11:16:38.538 I/DualPlay(14007): Loading /data/user/0/dev.darkaxt.dualplay/cache/extracted/content-a275be0f927e1b9cd763ed08840e41ba/Unbound (v2.1.1.1).gba with core mgba as 'Pokemon Unbound (v2.1.1.1)' options {}
+12-05 11:16:38.925 I/DualPlay(14007): dualdex host started origin=http://127.0.0.1:34051
+12-05 11:17:03.223 I/DualPlay(14318): launch contract v1 accepted caller=com.android.shell system=gba core=mgba scheme=content gameId=gshop-test-5
+12-05 11:17:03.279 I/DualPlay(14318): launch contract ROM name provided=Pokemon Unbound (v2.1.1.1).7z segment=1001250624
+12-05 11:17:03.916 I/DualPlay(14318): launch contract ROM ready Unbound (v2.1.1.1).gba bytes=33554432 ms=655
+12-05 11:17:04.091 I/DualPlay(14318): Loading /data/user/0/dev.darkaxt.dualplay/cache/extracted/content-a275be0f927e1b9cd763ed08840e41ba/Unbound (v2.1.1.1).gba with core mgba as 'Pokemon Unbound (v2.1.1.1)' options {}
+12-05 11:17:04.451 I/DualPlay(14318): dualdex host started origin=http://127.0.0.1:41235
+
+## b35
+12-05 11:17:42.884 I/DualPlay(14631): launch contract v1 accepted caller=com.android.shell system=gba core=mgba scheme=content gameId=gshop-test-6
+12-05 11:17:42.903 I/DualPlay(14631): launch contract ROM name provided=Pokemon Unbound (v2.1.1.1).7z segment=1001250624
+12-05 11:17:43.104 I/DualPlay(14631): launch contract ROM ready Unbound (v2.1.1.1).gba bytes=33554432 ms=211
+
+## b36
+  mWakefulness=Asleep
+12-05 11:18:53.709 I/DualPlay(15259): launch contract v1 accepted caller=com.android.shell system=gba core=mgba scheme=content gameId=gshop-test-7
+12-05 11:18:53.764 I/DualPlay(15259): launch contract ROM name provided=Pokemon Unbound (v2.1.1.1).7z segment=1001250624
+12-05 11:18:54.367 I/DualPlay(15259): launch contract ROM ready Unbound (v2.1.1.1).gba bytes=33554432 ms=620
+12-05 11:18:54.493 I/DualPlay(15259): lifecycle create n=1 task=3281 restored=false display=0 orientation=2 size=833x444dp

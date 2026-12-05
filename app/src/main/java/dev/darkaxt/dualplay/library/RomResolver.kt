@@ -19,12 +19,16 @@ class RomResolver(private val cacheRoot: File, private val cacheLimitBytes: Long
 
     class ResolveException(message: String) : IOException(message)
 
-    /** Returns the playable file. [progress] receives bytes written so far during an extraction. */
-    fun resolve(rom: File, romExtensions: Set<String>, progress: (Long) -> Unit = {}): File {
+    /**
+     * Returns the playable file. [progress] receives bytes written so far during an extraction. [cacheKey] names the
+     * extraction slot when the archive's path and time say nothing about its content (a fresh copy); by default the
+     * slot follows the archive's path, size and modification time.
+     */
+    fun resolve(rom: File, romExtensions: Set<String>, cacheKey: String? = null, progress: (Long) -> Unit = {}): File {
         val extension = rom.extension.lowercase()
         if (extension !in ARCHIVE_EXTENSIONS) return rom
 
-        val slot = File(cacheRoot, key(rom))
+        val slot = File(cacheRoot, cacheKey ?: key(rom))
         slot.listFiles()?.firstOrNull { it.isFile && !it.name.endsWith(PARTIAL) }?.let { cached ->
             slot.setLastModified(System.currentTimeMillis())
             return cached
