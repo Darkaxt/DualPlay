@@ -1,6 +1,7 @@
 # DualPlay — specification
 
-Status: draft v1, 2026-11-22. Owner: the DualPlay thread. Parser work stays in the DualDex thread.
+Status and open work: [GitHub issues](https://github.com/Darkaxt/DualPlay/issues). Building and testing:
+[DEVELOPMENT.md](DEVELOPMENT.md). Parser work belongs in `Darkaxt/DualScreenDex`.
 
 ## 1. Goal
 
@@ -18,7 +19,7 @@ display and hosts DualDex on the bottom display, reading core memory in-process.
 | `Darkaxt/G-Shop` | Separate Flutter app. Launches DualPlay through an intent contract (Stage 5) | MIT |
 
 Not used: `BluetileEntertainment/LibretroDroid` (stale 2024 copy), RetroArch's C menu, any code or keys
-from the Beacon/Radikal launcher (design reference only, `D:/Projects/GameLauncherResearch`).
+from the Beacon/Radikal launcher (design reference only).
 
 ## 3. Requirements
 
@@ -75,24 +76,17 @@ from the Beacon/Radikal launcher (design reference only, `D:/Projects/GameLaunch
 | 5 G-Shop | Intent contract + G-Shop launcher entry | G-Shop launches a ROM into DualPlay with the named core |
 | 6 Widescreen | R7 | Per-game expanded view on Thor |
 
-## 5. Deferral ledger
+## 5. Deferred work
 
-| ID | Item | Target | Closing condition |
-| --- | --- | --- | --- |
-| D-MEM-1 | Spike translates only each descriptor's primary `[start, start+len)` range; RA select/disconnect mirror semantics | Stage 2 | **Closed 2026-11-22** (Batch A): RA-exact port, host test 51/51 against RA `a9850c6f`, mGBA/Gambatte/melonDS DS maps live on Thor |
-| D-MEM-2 | Reads wait on the core lock, which `step()` also holds during frame pacing (`fpsSync->wait()`); emulator max 76 ms | Stage 2 | **Closed 2026-11-22** (Batch A): pacing outside the lock; Thor p99 251–906 µs on three cores |
-| D-TOUCH-1 | DS bottom-screen touch not exercised live (no game input over adb) | Stage 2 hands-on check | A tap on the Thor bottom screen selects a Zoo Keeper menu item |
-| D-GL-1 | melonDS DS Android build exposes no OpenGL renderer (software only, full speed at native res). Scoped 2026-11-22: neither upstream melonDS nor the JesseTG/melonDS fork supports GLES. The current GPU2D_OpenGL, GPU_OpenGL and GPU3D_OpenGL rely on desktop GL: `GL_UNSIGNED_SHORT_1_5_5_5_REV` uploads, `glDrawBuffer`, `glMapBuffer`, `glBindFragDataLocation`, `glClearDepth` and `#version 140` shaders. The only GLES port, rafaelvcaetano/melonDS-android-lib (GPL-3.0, with a GLES 3.1 compute renderer), predates the GL 2D renderer | Sub-stage 2-GL, re-sequenced after Stage 3 (larger port than planned; Stage 3 is the visible deliverable) | GLES renderer in a `Darkaxt/melonds-ds` fork runs ≥2x internal res at full speed on Thor |
-| D-LIFE-1 | Spike activity is recreated once at launch | Stage 3 | **Closed 2026-11-22** (3C): root cause is a boot-time overlay change (`CONFIG_ASSETS_PATHS`, 0x80000000), reproduced on an API 35 emulator. `assetsPaths` and the other declarable flags are now in `configChanges` (overlay toggles handled, no relaunch); a forced recreation hands over a resume state (emulator `resume state ok=true`). Thor b16–b20: one `onCreate` per launch |
-| D-CORE-1 | Spike mGBA is a buildbot nightly pinned by hash | Stage 2 | **Closed 2026-11-22** (Batch E): `native-libs` workflow run 45021711773 builds mGBA, Gambatte, melonDS DS and librashader from pinned commits; app uses them, Thor b13 full speed |
-| D-RA-1 | RetroAchievements login, game load and unlocks are implemented in the runtime (`rc_client`, softcore) but untested: they need the user's account | Stage 3 (settings UI login) | Login with the user's token on Thor, `game-loaded` for an identified ROM, one softcore unlock observed; credentials never stored in the repo |
-| D-SHADER-1 | Slang presets shade only the top (primary) display; the DS bottom screen on the secondary surface is drawn unshaded | Stage 3 (per-screen shader settings) | **Closed 2026-11-22** (3C): the secondary surface runs its own preset in the shared EGL context; Thor b19/b20 crt-lottes-fast and crt-geom shade both DS screens at full speed (bottomShaderUs 51–166) |
-| D-SHADER-2 | Curvature presets (crt-geom, crt-lottes) bend the two DS screens as one tube: the chain runs on the whole 256×384 frame before the per-screen crop, so the top screen gets rounded upper corners and the bottom screen rounded lower corners. LCD and colour presets are unaffected | Stage 6 (display rework) | Each DS screen is copied to its own texture before the chain; a curvature preset rounds all four corners of both screens on Thor |
-| D-MEM-3 | melonDS DS probe saw one 6.2 ms read (window p99 5.4 ms) on Thor b13, above the Batch A bound | Stage 4 (DualDex hosted reads) | **Closed 2026-11-22** (4B, root cause): lock contention by design. `readMemory` takes `coreLock`, which `step()` holds through emulation (one or two `retro_run` calls; pacing is outside it since D-MEM-2), so a read that lands during a step waits for it. Thor b28/b29 (Zoo Keeper, melonDS): p50 43–70 µs, step 2.0–4.2 ms, window p99 0.26–5.1 ms (14 of 38 windows over 1 ms in b28), max 6.8–11.3 ms. Emulation never waits for a reader beyond its copy; DualDex reads on its own worker thread and does not support DS |
-| D-GSHOP-1 | Stage 5 DualPlay side (launch contract v1, `docs/launch-contract.md`) is implemented and verified on Thor with shell launches. The G-Shop launcher entry lives in Darkaxt/G-Shop, owned by the G-Shop thread; the contract was sent to it on 2026-12-05 | Stage 5 (G-Shop thread) | G-Shop launches a ROM into DualPlay through the contract on Thor with the named core, and the game reaches its first frame |
-| D-WAKE-1 | Stage 5 Thor runs b30–b36 (2026-12-05) could not wake the panels (`KEYCODE_WAKEUP` left `mWakefulness=Asleep`), so no frame rendered: the contract, copy, extraction and core load are verified, the first frame and DualDex attach through the contract path are not (same GameActivity path as library launches, verified b26–b28) | Stage 5 acceptance | A contract launch on an awake Thor logs `dualdex attached` and a selfTest `resolution=ACTIVE` |
+Tracked as issues. The IDs are the ones the stage documents use.
 
-## 6. Constraints
-- Builds through the Coordinator gradle-build-gate; device work through the android-device route with
-  ownership checks; persistent repos on D:, scratch on E:/Temp or D:/Temp, cleaned promptly.
-- Commit and push every change.
+| ID | Issue |
+| --- | --- |
+| D-GL-1 | [#1](https://github.com/Darkaxt/DualPlay/issues/1) |
+| D-TOUCH-1 | [#2](https://github.com/Darkaxt/DualPlay/issues/2) |
+| D-RA-1 | [#3](https://github.com/Darkaxt/DualPlay/issues/3) |
+| D-GSHOP-1, D-WAKE-1 | [#6](https://github.com/Darkaxt/DualPlay/issues/6) |
+| D-SHADER-2 | [#8](https://github.com/Darkaxt/DualPlay/issues/8) |
+
+Closed in Stages 2 to 4: D-MEM-1, D-MEM-2, D-MEM-3, D-LIFE-1, D-CORE-1 and D-SHADER-1. Their causes and evidence are in
+the stage results and the Stage 4 plan.

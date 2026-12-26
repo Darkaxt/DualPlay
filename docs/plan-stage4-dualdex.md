@@ -94,7 +94,10 @@ lookups. The user chose to restructure DualScreenDex after syncing with the Dual
   for one 3 s interval; the next one resolves. Cosmetic.
 - While DualPlay ran, its UDP listener answered about one command per second from another local client; the
   standalone DualDex app was running on the device, so this is most likely its monitor (inference, not traced).
-- D-MEM-3 closed with a root cause (see the spec ledger).
+- D-MEM-3 closed with a root cause: lock contention by design. `readMemory` takes `coreLock`, which `step()` holds
+  through emulation (one or two `retro_run` calls), so a read that lands during a step waits for it. On the Thor with
+  Zoo Keeper: p50 43–70 µs, window p99 0.26–5.1 ms, max 6.8–11.3 ms. Emulation never waits for a reader beyond its
+  copy, DualDex reads on its own worker thread, and it does not support DS.
 
 - Acceptance 4B = spec Stage 4: the DualDex bottom screen is live inside DualPlay, and the standalone UDP path still
   passes its tests (`:retroarch-session:test` and the app's RetroArch-free QA tests).
